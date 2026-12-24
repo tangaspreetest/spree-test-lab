@@ -3,6 +3,9 @@
 services:
   - type: web
     name: spree-test-lab-api
+    domains:
+      - api.dealbahn.com
+    renderSubdomainPolicy: disabled
     runtime: image
     image:
       url: ghcr.io/spree/spree:6.1.1
@@ -31,7 +34,7 @@ services:
       - key: MISSION_CONTROL_PASSWORD
         generateValue: true
       - key: SPREE_HOST
-        value: ""
+        value: api.dealbahn.com
       - key: RAILS_LOG_LEVEL
         value: info
       - key: RAILS_ASSUME_SSL
